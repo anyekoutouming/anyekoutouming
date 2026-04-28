@@ -158,7 +158,7 @@ def promote_skill(skill_name: str, dry_run: bool = True):
 
     print(f"  [COPY] {skill_name}  {src} → {dst}")
     if not dry_run:
-        shutil.copytree(str(src), str(dst))
+        shutil.copytree(str(src), str(dst), ignore=shutil.ignore_patterns('.git', '.gitmodules'))
     return True
 
 
