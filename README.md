@@ -46,13 +46,9 @@ python manage_skills.py --apply
 
 | 技能 | 描述 |
 |------|------|
-| [docx](docx/) | Word 文档创建/编辑 |
-| [pdf](pdf/) | PDF 操作全套 |
-| [xlsx](xlsx/) | 电子表格处理 |
 | [pptx](pptx/) | 演示文稿创建 |
 | [academic-pptx-dengxian](academic-pptx-dengxian/) | 白底等线学术 PPT |
 | [jobs-presentation-style](jobs-presentation-style/) | 乔布斯风格极简暗色 PPT |
-| [latex-document-skill](latex-document-skill/) | LaTeX 文档与 PDF 生成 |
 | [daily-report](daily-report/) | 工作日报写作 |
 | [zachbeta-daily-summary-base](zachbeta-daily-summary-base/) | 会话日总结模板 |
 | [stephendolan-daily-claude-code-recap](stephendolan-daily-claude-code-recap/) | Claude Code 今日工作复盘 |
@@ -65,15 +61,6 @@ python manage_skills.py --apply
 | [davila7-scientific-slides](davila7-scientific-slides/) | 学术汇报 PPT 构建 |
 | [davila7-session-handoff](davila7-session-handoff/) | 会话交接文档（上下文保存） |
 | [fabioc-aloha-academic-research-skill](fabioc-aloha-academic-research-skill/) | 学位论文/综述写作模式 |
-| [scientific-writing](scientific-writing/) | 英文科学论文写作 |
-| [strategist](strategist/) | 学术论文战略规划 |
-| [composer](composer/) | 从提纲到全稿系统写作 |
-| [research-proposal](research-proposal/) | 博士研究计划书 |
-| [gs-search](gs-search/) | Google Scholar 搜索 |
-| [gs-advanced-search](gs-advanced-search/) | Google Scholar 高级筛选 |
-| [searching-literature](searching-literature/) | PubMed 文献检索 |
-| [traversing-citations](traversing-citations/) | 引用链追踪 |
-| [evaluating-paper-relevance](evaluating-paper-relevance/) | 论文相关性评分 |
 
 ### D 类：工作流与项目管理
 
@@ -88,6 +75,9 @@ python manage_skills.py --apply
 | [chachamaru127-handoff](chachamaru127-handoff/) | Agent 任务完成/交接报告 |
 | [parcadei-create-handoff](parcadei-create-handoff/) | 创建会话交接文档 |
 | [parcadei-resume-handoff](parcadei-resume-handoff/) | 从交接文档恢复工作 |
+| [thesis-pmo-governance](thesis-pmo-governance/) | 论文 PMO 与任务治理 |
+| [thesis-file-management-workflow](thesis-file-management-workflow/) | 论文文件治理与归档流程 |
+| [thesis-agent-learning](thesis-agent-learning/) | 基于本地资料的 Agent 学习与知识回写 |
 
 ### E 类：工具与平台集成
 
@@ -99,8 +89,12 @@ python manage_skills.py --apply
 | [update-cursor-settings](update-cursor-settings/) | 修改 Cursor/VSCode 设置 |
 | [create-skill](create-skill/) | 创建新 Agent Skill 向导 |
 | [create-rule](create-rule/) | 创建 Cursor/Copilot 规则 |
+| [create-subagent](create-subagent/) | 创建可复用子 Agent |
+| [migrate-to-skills](migrate-to-skills/) | 将散落提示/规则迁移成 Skills |
+| [dify-dsl-generator](dify-dsl-generator/) | Dify DSL/YAML 生成 |
 | [dify-workflow-builder](dify-workflow-builder/) | Dify 工作流 DSL 生成 |
 | [dify-workflow-skills](dify-workflow-skills/) | Dify 工作流构建与调试 |
+| [dify-workflow-variable-check](dify-workflow-variable-check/) | Dify 变量声明与引用一致性检查 |
 
 ### F 类：搜索与资源发现
 
@@ -110,7 +104,14 @@ python manage_skills.py --apply
 | [similar-project-web-search](similar-project-web-search/) | 类似项目/开源仓库检索 |
 | [architecture-design-site-search](architecture-design-site-search/) | 建筑设计网站检索 |
 
-### G 类：论文专项（多 Agent 协作）
+### G 类：教育内容与选题生成
+
+| 技能 | 描述 |
+|------|------|
+| [k12-pm-agent](k12-pm-agent/) | K12 教育 HTML 素材与选题 PM Agent |
+| [xiaobai-beginner-mode](xiaobai-beginner-mode/) | 结论优先、短句解释的小白模式 |
+
+### H 类：论文专项与格式链
 
 | 技能 | 描述 |
 |------|------|
@@ -118,6 +119,21 @@ python manage_skills.py --apply
 | [thesis-skill-routing-map](thesis-skill-routing-map/) | 论文任务 → Skill 路由地图 |
 | [thesis-overnight-marathon](thesis-overnight-marathon/) | 论文专用夜间马拉松执行 |
 | [hermes-openclaw-stability-guard](hermes-openclaw-stability-guard/) | Hermes/OpenClaw 远程自动化稳定化 |
+| [reference-pdf-txt-conversion](reference-pdf-txt-conversion/) | 文献 PDF→TXT 与 OCR 转换链 |
+| [thesis-deai-writing](thesis-deai-writing/) | 论文 docx 去 AI 痕迹与格式收口 |
+| [thesis-docx-format-pipeline](thesis-docx-format-pipeline/) | 论文 docx 全链路格式管线 |
+| [thesis-format-comprehensive-audit](thesis-format-comprehensive-audit/) | 论文格式综合审计 |
+| [thesis-paraphrase-source](thesis-paraphrase-source/) | 论文转述与观点材料化 |
+| [copilot-claudecode-collab](copilot-claudecode-collab/) | Copilot 与 ClaudeCode 低成本协作 |
+
+### I 类：补充研究与内容资产
+
+| 技能 | 描述 |
+|------|------|
+| [book-core-concept-extraction](book-core-concept-extraction/) | 从书籍 PDF 提取核心概念 |
+| [research-supplement](research-supplement/) | 深度研究补充与资料梳理 |
+| [scientific-slides](scientific-slides/) | 科研汇报 slides 通用构建 |
+| [doc-recap-writing](doc-recap-writing/) | 结构化复盘与发布文档生成 |
 
 ## 管理工具
 
@@ -132,9 +148,21 @@ python manage_skills.py --dry-run
 python manage_skills.py --apply
 ```
 
+## Git 仓库的意义
+
+这个仓库对后续工作的价值不只是“备份一份 skills”，更重要的是把原本分散在各工作区、各 Agent 路径中的技能资产，收敛成一个可追踪、可回滚、可扩展的单一事实来源。
+
+1. 分类决策可追踪：哪些 skill 应该提升为全局，哪些只保留在项目内，可以通过提交历史持续回看，而不是靠记忆维护。
+2. 变更风险可回滚：当某个 skill 的 frontmatter、脚本或目录结构改坏时，可以按提交回退到稳定版本。
+3. 跨工作区同步更稳定：后续新项目只需 clone + apply，就能复用同一套全局 skills，而不需要手工拷贝。
+4. 协作边界更清晰：像 k12-pm-agent 这类非论文技能，一旦进入分类台账，就能明确它属于“教育内容与选题生成”，不会继续混在论文专项工具里。
+5. 后续自动化有抓手：无论是生成 catalog、做许可证审计、同步到 ~/.claude/skills，还是做 GitHub Actions 检查，都可以围绕这个仓库继续长出来。
+
 说明：
 - Windows 下默认使用 Junction 而不是普通 symlink，避免 WinError 1314 权限问题。
 - 复制工作区 skill 到全局库时，会自动排除内嵌 .git，避免把外部 skill 误收成 submodule。
+- 全局分类台账以 [manage_skills.py](manage_skills.py) 中的 GLOBAL_CATEGORIES 为准；README 负责面向人阅读的说明。
+- 本 README 只列出当前仓库实际纳入 git 管理的 skills；未 vendoring 的外部能力不在此处列出。
 
 ## 分级说明
 

@@ -121,6 +121,117 @@ DEPRECATED = [
     "kg-html-render-pyvis",
 ]
 
+# 全局仓库分类台账：用于 README 对齐、状态审计与后续治理。
+GLOBAL_CATEGORIES = {
+    "AI执行模式": [
+        "copilot-yolo-mode",
+        "copilot-near-marathon-mode",
+        "copilot-auto-routing-mode",
+        "overnight-marathon",
+        "task-model-routing",
+        "copilot-gpt4.1-marathon-mode",
+        "copilot-gpt4.1-optimization",
+        "qwen-performance-boost",
+    ],
+    "文档与内容生成": [
+        "pptx",
+        "academic-pptx-dengxian",
+        "jobs-presentation-style",
+        "daily-report",
+        "zachbeta-daily-summary-base",
+        "stephendolan-daily-claude-code-recap",
+        "doc-recap-writing",
+    ],
+    "学术研究与写作": [
+        "davila7-literature-review",
+        "davila7-scientific-slides",
+        "davila7-session-handoff",
+        "fabioc-aloha-academic-research-skill",
+        "research-supplement",
+        "book-core-concept-extraction",
+        "scientific-slides",
+    ],
+    "工作流与项目管理": [
+        "workspace-retro",
+        "workspace-bootstrap",
+        "project-file-management",
+        "anthropics-task-management",
+        "knowledge-base-builder",
+        "taylorhuston-improve-processes",
+        "chachamaru127-handoff",
+        "parcadei-create-handoff",
+        "parcadei-resume-handoff",
+        "thesis-pmo-governance",
+        "thesis-file-management-workflow",
+        "thesis-agent-learning",
+    ],
+    "工具与平台集成": [
+        "smithery-ai-cli",
+        "claude-code-bailian",
+        "python-env-unblocker",
+        "update-cursor-settings",
+        "create-skill",
+        "create-rule",
+        "create-subagent",
+        "migrate-to-skills",
+        "dify-dsl-generator",
+        "dify-workflow-builder",
+        "dify-workflow-skills",
+        "dify-workflow-variable-check",
+    ],
+    "搜索与资源发现": [
+        "network-resource-reuse",
+        "similar-project-web-search",
+        "architecture-design-site-search",
+    ],
+    "教育内容与选题生成": [
+        "k12-pm-agent",
+        "xiaobai-beginner-mode",
+    ],
+    "论文专项与格式链": [
+        "copilot-thesis-collab-governor",
+        "thesis-skill-routing-map",
+        "thesis-overnight-marathon",
+        "hermes-openclaw-stability-guard",
+        "reference-pdf-txt-conversion",
+        "thesis-deai-writing",
+        "thesis-docx-format-pipeline",
+        "thesis-format-comprehensive-audit",
+        "thesis-paraphrase-source",
+        "copilot-claudecode-collab",
+    ],
+}
+
+
+def get_categorized_global_skills():
+    """返回分类台账中声明过的全局 skills 集合"""
+    categorized = set()
+    for names in GLOBAL_CATEGORIES.values():
+        categorized.update(names)
+    return categorized
+
+
+def audit_global_categories(global_skills: set[str]):
+    """审计全局 skills 的分类覆盖情况"""
+    categorized = get_categorized_global_skills()
+    uncategorized = sorted(global_skills - categorized)
+    configured_but_missing = sorted(categorized - global_skills)
+
+    print(f"\n[全局分类覆盖] 已分类 {len(global_skills) - len(uncategorized)} / {len(global_skills)}")
+    for category, names in GLOBAL_CATEGORIES.items():
+        present = [name for name in names if name in global_skills]
+        print(f"  - {category}: {len(present)} 个")
+
+    if uncategorized:
+        print(f"\n[未分类的全局 skills] ({len(uncategorized)} 个):")
+        for name in uncategorized:
+            print(f"  - {name}")
+
+    if configured_but_missing:
+        print(f"\n[分类台账已声明但全局目录不存在] ({len(configured_but_missing)} 个):")
+        for name in configured_but_missing:
+            print(f"  - {name}")
+
 
 def get_global_skills():
     """列出全局目录中已有的 skills"""
@@ -221,6 +332,8 @@ def status():
         for s in sorted(b_in_global):
             print(f"  - {s}")
 
+    audit_global_categories(global_skills)
+
 
 def apply(dry_run: bool = True):
     """执行全量分类管理"""
@@ -268,9 +381,12 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="预览，不实际执行")
     parser.add_argument("--apply", action="store_true", help="实际执行")
     parser.add_argument("--status", action="store_true", help="显示当前状态")
+    parser.add_argument("--audit", action="store_true", help="只审计全局分类覆盖")
     args = parser.parse_args()
 
-    if args.status:
+    if args.audit:
+        audit_global_categories(get_global_skills())
+    elif args.status:
         status()
     elif args.apply:
         apply(dry_run=False)
