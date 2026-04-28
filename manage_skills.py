@@ -9,9 +9,8 @@ Skills Cross-Workspace Management Script
 """
 
 import argparse
-import json
+import re
 import shutil
-import sys
 from pathlib import Path
 
 # ── 路径配置 ──────────────────────────────────────────────────────────────────
@@ -140,7 +139,6 @@ GLOBAL_CATEGORIES = {
         "daily-report",
         "zachbeta-daily-summary-base",
         "stephendolan-daily-claude-code-recap",
-        "doc-recap-writing",
     ],
     "学术研究与写作": [
         "davila7-literature-review",
@@ -200,6 +198,12 @@ GLOBAL_CATEGORIES = {
         "thesis-paraphrase-source",
         "copilot-claudecode-collab",
     ],
+    "补充研究与内容资产": [
+        "book-core-concept-extraction",
+        "research-supplement",
+        "scientific-slides",
+        "doc-recap-writing",
+    ],
 }
 
 
@@ -230,6 +234,24 @@ def audit_global_categories(global_skills: set[str]):
     if configured_but_missing:
         print(f"\n[分类台账已声明但全局目录不存在] ({len(configured_but_missing)} 个):")
         for name in configured_but_missing:
+            print(f"  - {name}")
+
+
+def audit_readme_coverage(global_skills: set[str]):
+    """审计 README 是否覆盖全部全局 skills 链接"""
+    readme_path = GLOBAL_SKILLS_DIR / "README.md"
+    if not readme_path.exists():
+        print("\n[README 覆盖审计] README.md 不存在")
+        return
+
+    content = readme_path.read_text(encoding="utf-8", errors="ignore")
+    linked = set(re.findall(r"\[([^\]]+)\]\([^\)]+\)", content))
+    missing = sorted(global_skills - linked)
+
+    print(f"\n[README 覆盖审计] 已覆盖 {len(global_skills) - len(missing)} / {len(global_skills)}")
+    if missing:
+        print(f"[README 未覆盖 skills] ({len(missing)} 个):")
+        for name in missing:
             print(f"  - {name}")
 
 
@@ -333,6 +355,7 @@ def status():
             print(f"  - {s}")
 
     audit_global_categories(global_skills)
+    audit_readme_coverage(global_skills)
 
 
 def apply(dry_run: bool = True):
@@ -385,7 +408,9 @@ def main():
     args = parser.parse_args()
 
     if args.audit:
-        audit_global_categories(get_global_skills())
+        g = get_global_skills()
+        audit_global_categories(g)
+        audit_readme_coverage(g)
     elif args.status:
         status()
     elif args.apply:

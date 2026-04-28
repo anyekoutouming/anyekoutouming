@@ -146,6 +146,9 @@ python manage_skills.py --dry-run
 
 # 执行分类管理 + Junction 创建
 python manage_skills.py --apply
+
+# 分类与 README 覆盖审计
+python manage_skills.py --audit
 ```
 
 ## Git 仓库的意义
@@ -163,6 +166,7 @@ python manage_skills.py --apply
 - 复制工作区 skill 到全局库时，会自动排除内嵌 .git，避免把外部 skill 误收成 submodule。
 - 全局分类台账以 [manage_skills.py](manage_skills.py) 中的 GLOBAL_CATEGORIES 为准；README 负责面向人阅读的说明。
 - 本 README 只列出当前仓库实际纳入 git 管理的 skills；未 vendoring 的外部能力不在此处列出。
+- 审计口径包含两层：分类覆盖（GLOBAL_CATEGORIES）与 README 链接覆盖，需同时通过。
 
 ## 分级说明
 
