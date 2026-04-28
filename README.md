@@ -2,6 +2,13 @@
 
 个人 AI Agent 技能库。支持 Claude Code、GitHub Copilot、Cursor 等主流 Agent 平台。
 
+当前远程仓库： https://github.com/anyekoutouming/anyekoutouming
+
+当前仓库状态：
+- 61 个全局 skills 已纳入版本管理
+- 24 个 skills 从论文工作区提升到全局库
+- 60 个 Claude Code 全局加载目录已通过 Junction 接入
+
 ## 目录结构
 
 ```
@@ -14,7 +21,7 @@
 
 ```powershell
 # 克隆到全局目录
-git clone https://github.com/YOUR_USERNAME/my-claude-skills.git "$HOME\.agents\skills"
+git clone https://github.com/anyekoutouming/anyekoutouming.git "$HOME\.agents\skills"
 
 # 用管理脚本建立 Junction（Claude Code 全局加载）
 python manage_skills.py --apply
@@ -125,6 +132,10 @@ python manage_skills.py --dry-run
 python manage_skills.py --apply
 ```
 
+说明：
+- Windows 下默认使用 Junction 而不是普通 symlink，避免 WinError 1314 权限问题。
+- 复制工作区 skill 到全局库时，会自动排除内嵌 .git，避免把外部 skill 误收成 submodule。
+
 ## 分级说明
 
 | 级别 | 含义 | 位置 |
@@ -136,3 +147,5 @@ python manage_skills.py --apply
 ## 许可
 
 各技能版权归原作者所有，本仓库仅用于个人整理管理。
+
+如需公开发布或二次分发，建议逐个核对各 skill 的来源、LICENSE 与再分发边界。
