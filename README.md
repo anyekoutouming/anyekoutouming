@@ -1,0 +1,138 @@
+# My Claude Agent Skills
+
+个人 AI Agent 技能库。支持 Claude Code、GitHub Copilot、Cursor 等主流 Agent 平台。
+
+## 目录结构
+
+```
+~/.agents/skills/            ← 本仓库（全局技能库）
+~/.claude/skills/            ← Claude Code 原生路径（通过 Junction 指向本库）
+<workspace>/.agents/skills/  ← 项目专用技能（不在本库）
+```
+
+## 安装
+
+```powershell
+# 克隆到全局目录
+git clone https://github.com/YOUR_USERNAME/my-claude-skills.git "$HOME\.agents\skills"
+
+# 用管理脚本建立 Junction（Claude Code 全局加载）
+python manage_skills.py --apply
+```
+
+## 技能分类
+
+### A 类：AI 执行模式
+
+| 技能 | 描述 |
+|------|------|
+| [copilot-yolo-mode](copilot-yolo-mode/) | 高速执行模式，少确认直接做完 |
+| [copilot-near-marathon-mode](copilot-near-marathon-mode/) | 阶段化连续执行，分批交付 |
+| [copilot-auto-routing-mode](copilot-auto-routing-mode/) | 按风险自动在 YOLO / 马拉松模式分流 |
+| [overnight-marathon](overnight-marathon/) | 夜间无人值守 6-8 小时持续执行 |
+| [task-model-routing](task-model-routing/) | 按任务复杂度自动路由 FAST/BALANCED/DEEP |
+| [copilot-gpt4.1-marathon-mode](copilot-gpt4.1-marathon-mode/) | GPT-4.1 长跑模式 |
+| [copilot-gpt4.1-optimization](copilot-gpt4.1-optimization/) | GPT-4.1 执行效率与表达质量优化 |
+| [qwen-performance-boost](qwen-performance-boost/) | Qwen 成本优势最大化 |
+
+### B 类：文档与内容生成
+
+| 技能 | 描述 |
+|------|------|
+| [docx](docx/) | Word 文档创建/编辑 |
+| [pdf](pdf/) | PDF 操作全套 |
+| [xlsx](xlsx/) | 电子表格处理 |
+| [pptx](pptx/) | 演示文稿创建 |
+| [academic-pptx-dengxian](academic-pptx-dengxian/) | 白底等线学术 PPT |
+| [jobs-presentation-style](jobs-presentation-style/) | 乔布斯风格极简暗色 PPT |
+| [latex-document-skill](latex-document-skill/) | LaTeX 文档与 PDF 生成 |
+| [daily-report](daily-report/) | 工作日报写作 |
+| [zachbeta-daily-summary-base](zachbeta-daily-summary-base/) | 会话日总结模板 |
+| [stephendolan-daily-claude-code-recap](stephendolan-daily-claude-code-recap/) | Claude Code 今日工作复盘 |
+
+### C 类：学术研究与写作
+
+| 技能 | 描述 |
+|------|------|
+| [davila7-literature-review](davila7-literature-review/) | 系统性文献综述（多数据库） |
+| [davila7-scientific-slides](davila7-scientific-slides/) | 学术汇报 PPT 构建 |
+| [davila7-session-handoff](davila7-session-handoff/) | 会话交接文档（上下文保存） |
+| [fabioc-aloha-academic-research-skill](fabioc-aloha-academic-research-skill/) | 学位论文/综述写作模式 |
+| [scientific-writing](scientific-writing/) | 英文科学论文写作 |
+| [strategist](strategist/) | 学术论文战略规划 |
+| [composer](composer/) | 从提纲到全稿系统写作 |
+| [research-proposal](research-proposal/) | 博士研究计划书 |
+| [gs-search](gs-search/) | Google Scholar 搜索 |
+| [gs-advanced-search](gs-advanced-search/) | Google Scholar 高级筛选 |
+| [searching-literature](searching-literature/) | PubMed 文献检索 |
+| [traversing-citations](traversing-citations/) | 引用链追踪 |
+| [evaluating-paper-relevance](evaluating-paper-relevance/) | 论文相关性评分 |
+
+### D 类：工作流与项目管理
+
+| 技能 | 描述 |
+|------|------|
+| [workspace-retro](workspace-retro/) | 工作区复盘与经验沉淀 |
+| [workspace-bootstrap](workspace-bootstrap/) | 新工作区快速初始化 |
+| [project-file-management](project-file-management/) | 项目管理 + 文件归档 |
+| [anthropics-task-management](anthropics-task-management/) | TASKS.md 任务跟踪 |
+| [knowledge-base-builder](knowledge-base-builder/) | AI 可读知识库构建 |
+| [taylorhuston-improve-processes](taylorhuston-improve-processes/) | 反思当前会话改进 agents/workflows |
+| [chachamaru127-handoff](chachamaru127-handoff/) | Agent 任务完成/交接报告 |
+| [parcadei-create-handoff](parcadei-create-handoff/) | 创建会话交接文档 |
+| [parcadei-resume-handoff](parcadei-resume-handoff/) | 从交接文档恢复工作 |
+
+### E 类：工具与平台集成
+
+| 技能 | 描述 |
+|------|------|
+| [smithery-ai-cli](smithery-ai-cli/) | Smithery CLI 发现/安装 MCP 工具 |
+| [claude-code-bailian](claude-code-bailian/) | 接入阿里云百炼（千问）配置 |
+| [python-env-unblocker](python-env-unblocker/) | VS Code Python 环境问题修复 |
+| [update-cursor-settings](update-cursor-settings/) | 修改 Cursor/VSCode 设置 |
+| [create-skill](create-skill/) | 创建新 Agent Skill 向导 |
+| [create-rule](create-rule/) | 创建 Cursor/Copilot 规则 |
+| [dify-workflow-builder](dify-workflow-builder/) | Dify 工作流 DSL 生成 |
+| [dify-workflow-skills](dify-workflow-skills/) | Dify 工作流构建与调试 |
+
+### F 类：搜索与资源发现
+
+| 技能 | 描述 |
+|------|------|
+| [network-resource-reuse](network-resource-reuse/) | 网络检索与资源复用 |
+| [similar-project-web-search](similar-project-web-search/) | 类似项目/开源仓库检索 |
+| [architecture-design-site-search](architecture-design-site-search/) | 建筑设计网站检索 |
+
+### G 类：论文专项（多 Agent 协作）
+
+| 技能 | 描述 |
+|------|------|
+| [copilot-thesis-collab-governor](copilot-thesis-collab-governor/) | Copilot + ClaudeCode 论文协作治理 |
+| [thesis-skill-routing-map](thesis-skill-routing-map/) | 论文任务 → Skill 路由地图 |
+| [thesis-overnight-marathon](thesis-overnight-marathon/) | 论文专用夜间马拉松执行 |
+| [hermes-openclaw-stability-guard](hermes-openclaw-stability-guard/) | Hermes/OpenClaw 远程自动化稳定化 |
+
+## 管理工具
+
+```powershell
+# 查看状态
+python manage_skills.py --status
+
+# 预览操作
+python manage_skills.py --dry-run
+
+# 执行分类管理 + Junction 创建
+python manage_skills.py --apply
+```
+
+## 分级说明
+
+| 级别 | 含义 | 位置 |
+|------|------|------|
+| **全局 A** | 跨工作区通用，已 Junction 到 `~/.claude/skills/` | 本仓库 |
+| **项目 B** | 项目专用，仅在对应工作区有效 | `<workspace>/.agents/skills/` |
+| **废弃 C** | 已停用，不提升不推广 | `<workspace>/.agents/skills/` |
+
+## 许可
+
+各技能版权归原作者所有，本仓库仅用于个人整理管理。

@@ -1,0 +1,207 @@
+{
+  "project": {
+    "name": "项目名称",
+    "description": "项目简要描述",
+    "start_date": "2026-03-01",
+    "end_date": "2026-12-31",
+    "team": [
+      "团队成员1",
+      "团队成员2"
+    ],
+    "tags": [
+      "类型标签",
+      "优先级标签"
+    ]
+  },
+  
+  "file_management": {
+    "temp_file_patterns": [
+      "*-temp-*.txt",
+      "*-temp-*.docx",
+      "*-临时-*.txt",
+      "*-临时-*.docx",
+      "*-草稿-*.txt",
+      "*-草稿-*.docx",
+      "*-测试-*.txt",
+      "*-测试-*.py",
+      "*-备份-*.txt",
+      "~$*.docx",
+      "~$*.xlsx",
+      "*.tmp",
+      "*.bak"
+    ],
+    "archive_directory_pattern": "archive/过程文件-{date}/",
+    "backup_directory_pattern": "archive/备份-{datetime}/",
+    "max_versions_to_keep": 3,
+    "auto_archive_days": 7,
+    "file_categories": {
+      "documents": [".txt", ".docx", ".pdf", ".md"],
+      "spreadsheets": [".xlsx", ".csv", ".xls"],
+      "images": [".jpg", ".png", ".gif", ".psd", ".ai"],
+      "code": [".py", ".js", ".html", ".css", ".json"],
+      "archives": [".zip", ".rar", ".7z", ".tar.gz"]
+    }
+  },
+  
+  "task_management": {
+    "priority_levels": [
+      {
+        "code": "P0",
+        "name": "阻塞性任务",
+        "description": "必须立即完成",
+        "color": "red"
+      },
+      {
+        "code": "P1",
+        "name": "高优先级",
+        "description": "本周内完成",
+        "color": "orange"
+      },
+      {
+        "code": "P2",
+        "name": "中优先级",
+        "description": "本月内完成",
+        "color": "yellow"
+      },
+      {
+        "code": "P3",
+        "name": "低优先级",
+        "description": "项目周期内完成",
+        "color": "green"
+      }
+    ],
+    "status_labels": [
+      {
+        "code": "NEW",
+        "name": "新任务",
+        "description": "刚创建的任务"
+      },
+      {
+        "code": "INPROGRESS",
+        "name": "进行中",
+        "description": "正在执行的任务"
+      },
+      {
+        "code": "BLOCKED",
+        "name": "受阻",
+        "description": "遇到阻碍无法继续"
+      },
+      {
+        "code": "REVIEW",
+        "name": "待审核",
+        "description": "等待审核确认"
+      },
+      {
+        "code": "DONE",
+        "name": "已完成",
+        "description": "任务已完成"
+      },
+      {
+        "code": "VERIFIED",
+        "name": "已验证",
+        "description": "完成并经过验证"
+      }
+    ],
+    "auto_sync_interval_minutes": 5,
+    "task_review_frequency_days": 7,
+    "overdue_alert_enabled": true
+  },
+  
+  "safety": {
+    "require_confirmation": true,
+    "batch_size_limit": 50,
+    "protected_paths": [
+      "pmo/",
+      "scripts/",
+      ".git/",
+      ".vscode/",
+      "README.md"
+    ],
+    "protected_file_patterns": [
+      "*.config",
+      "*.json",
+      ".gitignore",
+      ".cursorrules"
+    ],
+    "backup_before_major_ops": true,
+    "dry_run_by_default": true,
+    "max_single_operation_files": 100
+  },
+  
+  "automation": {
+    "enabled": true,
+    "daily_tasks": [
+      {
+        "name": "更新项目看板",
+        "time": "09:00",
+        "enabled": true
+      },
+      {
+        "name": "归档临时文件",
+        "time": "17:00",
+        "enabled": true
+      }
+    ],
+    "weekly_tasks": [
+      {
+        "name": "备份关键文件",
+        "day": "Friday",
+        "time": "16:00",
+        "enabled": true
+      },
+      {
+        "name": "清理多余版本",
+        "day": "Friday",
+        "time": "16:30",
+        "enabled": true
+      }
+    ],
+    "notifications": {
+      "task_overdue": true,
+      "file_backup_completed": true,
+      "archive_completed": true
+    }
+  },
+  
+  "collaboration": {
+    "handoff_template": "pmo/交接单-模板.md",
+    "require_handoff_confirmation": true,
+    "track_member_activity": true,
+    "auto_generate_reports": true,
+    "report_frequency": "weekly"
+  },
+  
+  "custom_workflows": [
+    {
+      "name": "阶段性交付",
+      "steps": [
+        "备份关键文件",
+        "归档过程文件",
+        "生成阶段报告",
+        "更新项目看板",
+        "创建交接单"
+      ]
+    },
+    {
+      "name": "紧急修复",
+      "steps": [
+        "备份当前状态",
+        "创建紧急任务",
+        "更新优先级为P0",
+        "通知相关人员"
+      ]
+    }
+  ],
+  
+  "reporting": {
+    "generate_daily_summary": false,
+    "generate_weekly_summary": true,
+    "generate_monthly_summary": true,
+    "include_statistics": true,
+    "include_file_metrics": true,
+    "export_format": "markdown"
+  },
+  
+  "version": "1.0.0",
+  "last_updated": "2026-03-10"
+}
